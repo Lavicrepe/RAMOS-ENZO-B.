@@ -1,0 +1,231 @@
+:root {
+  --main-color: #2b3a55;
+  --accent-color: #b83226;
+  --page-background: #faf8f4;
+  --soft-background: #f0ebe1;
+  --text-color: #2a2a2a;
+}
+
+/* ---------- WHOLE PAGE ---------- */
+* { 
+    box-sizing: border-box; 
+}
+
+html { 
+    scroll-behavior: smooth; 
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--text-color);
+  background: var(--page-background);
+  line-height: 1.7;
+}
+
+/* keeps content from stretching too wide */
+.content-width {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- HEADER ---------- */
+.top-banner {
+  background: var(--main-color);
+  color: #fff;
+  text-align: center;
+  padding: 40px 20px 30px;
+}
+.site-logo {
+  display: inline-block;
+  width: 56px;
+  height: 56px;
+  line-height: 56px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+.site-title {
+  font-size: 34px;
+  font-weight: bold;
+  margin: 0;
+}
+.site-subtitle {
+  font-size: 17px;
+  font-style: italic;
+  opacity: 0.85;
+  margin: 6px 0 0;
+}
+
+/* ---------- NAVIGATION MENU ---------- */
+.menu-bar {
+  background: var(--soft-background);
+  border-bottom: 2px solid var(--accent-color);
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.menu-link {
+  display: inline-block;
+  padding: 14px 22px;
+  color: var(--main-color);
+  text-decoration: none;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+}
+.menu-link:hover {
+  color: var(--accent-color);
+  background: #fff;
+}
+
+/* ---------- SECTION BASICS ---------- */
+.home-area,
+.about-area,
+.gallery-area,
+.contact-area {
+  padding: 60px 0;
+  scroll-margin-top: 50px;
+}
+.about-area,
+.contact-area { 
+    background: var(--soft-background); 
+}
+
+.section-title {
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--main-color);
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* ---------- HOME SECTION ---------- */
+.home-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  align-items: center;
+}
+.home-text  { 
+    flex: 1 1 320px; 
+}
+.home-image { 
+    flex: 1 1 320px; 
+}
+.home-image img {
+  width: 100%;
+  display: block;
+  border-radius: 6px;
+}
+.welcome-message {
+  font-size: 22px;
+  color: var(--accent-color);
+  font-weight: bold;
+}
+
+/* ---------- ABOUT SECTION ---------- */
+.about-text { 
+    max-width: 720px; 
+    margin: 0 auto; 
+}
+.about-label {
+  font-weight: bold;
+  color: var(--main-color);
+}
+
+/* ---------- GALLERY SECTION ---------- */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.photo-box {
+  background: #fff;
+  border: 1px solid #ddd;
+  overflow: hidden;
+}
+.photo-box img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s;
+}
+.photo-box:hover img { 
+    transform: scale(1.08); 
+} 
+.photo-box:hover { 
+    border-color: var(--accent-color); 
+}
+.photo-caption {
+  padding: 10px;
+  text-align: center;
+  font-size: 15px;
+}
+
+/* ---------- CONTACT SECTION ---------- */
+.contact-form {
+  max-width: 520px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 25px;
+  border: 1px solid #ddd;
+}
+.form-row { 
+    margin-bottom: 16px; 
+}
+.form-label {
+  display: block;
+  margin-bottom: 4px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+.form-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #bbb;
+  font-family: inherit;
+  font-size: 15px;
+}
+.form-input:focus {
+  outline: 2px solid var(--main-color);
+  border-color: var(--main-color);
+}
+.form-button {
+  padding: 10px 24px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  color: #fff;
+  background: var(--accent-color);
+}
+.form-button:hover { 
+    opacity: 0.85; 
+}
+.form-button-reset { 
+    background: #777; 
+}
+
+/* ---------- FOOTER ---------- */
+.page-footer {
+  background: var(--main-color);
+  color: #fff;
+  text-align: center;
+  padding: 25px 20px;
+  font-size: 14px;
+}
+.page-footer p { 
+    margin: 3px 0; 
+}
+
+/* ---------- PHONE / SMALL SCREENS ---------- */
+@media (max-width: 760px) {
+  .photo-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .photo-grid { grid-template-columns: 1fr; }
+  .menu-link { padding: 12px 12px; }
+}
